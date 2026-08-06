@@ -29,11 +29,11 @@ function EditorContent() {
     const [preview, setPreview] = useState(false);
     const [saving, setSaving] = useState(false);
 
-    useEffect(() => {
-        if (!authLoading && (!user || user.role !== "admin")) {
-            router.push("/login");
-        }
-    }, [authLoading, user, router]);
+    // useEffect(() => {
+    //     if (!authLoading && (!user || user.role !== "admin")) {
+    //         router.push("/login");
+    //     }
+    // }, [authLoading, user, router]);
 
     useEffect(() => {
         if (editId) {
@@ -76,7 +76,30 @@ function EditorContent() {
         }
     };
 
-    if (authLoading || !user || user.role !== "admin") return null;
+    if (authLoading) {
+        return (
+            <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center">
+                <div className="text-gray-400">加载中...</div>
+            </div>
+        );
+    }
+
+    if (!user) {
+    // if (!user || user.role !== "admin") {
+        return (
+            <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center">
+                <div className="text-center">
+                    <p className="text-gray-400 mb-4">需要登录管理员账户才能访问</p>
+                    <button
+                        onClick={() => router.push("/login")}
+                        className="px-6 py-2 bg-primary-600 hover:bg-primary-500 text-white rounded-lg transition-colors"
+                    >
+                        去登录
+                    </button>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="max-w-6xl mx-auto px-6 py-12">

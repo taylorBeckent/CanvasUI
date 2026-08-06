@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import ArticleCard from "@/components/ArticleCard";
 import { api, type ArticleListItem } from "@/lib/api";
@@ -10,8 +10,6 @@ export default function HomePage() {
     const { user } = useAuth();
     const [articles, setArticles] = useState<ArticleListItem[]>([]);
     const [loading, setLoading] = useState(true);
-
-    console.log(useAuth());
 
     useEffect(() => {
         api
@@ -40,7 +38,8 @@ export default function HomePage() {
                             浏览文章
                         </Link>
                         <Link
-                            href={!user?.role ? "/editor" : "/login"}
+                            // href={user ? "/editor" : "/login"}
+                            href={"/editor" }
                             className="px-8 py-3 border border-white/10 hover:border-primary-500/50 text-gray-300 hover:text-white font-medium rounded-xl transition-all"
                         >
                             开始写作
