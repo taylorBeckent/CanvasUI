@@ -1,0 +1,83 @@
+# ==================== 环境配置 ====================
+# 环境变量文件（含敏感信息，绝对不能提交）
+.env
+.env.local
+.env.*
+# 但保留示例配置文件，供新人参考
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# ==================== 依赖管理 ====================
+# Python 虚拟环境（体积大，与系统绑定）
+venv/
+.venv/
+env/
+__pypackages__/
+
+# Node.js 依赖
+node_modules/
+
+# ==================== 构建产物 ====================
+# Python 编译缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.whl
+
+# Next.js 构建产物
+.next/
+out/
+
+# ==================== IDE / 编辑器 ====================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==================== 系统文件 ====================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==================== 日志 & 临时文件 ====================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.bak
+*.swp
+.coverage
+.coverage.*
+htmlcov/
+
+# ==================== 测试 ====================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vitest/
+coverage/
+
+# ==================== 数据文件 ====================
+# 本地 SQLite 数据库文件（如需）
+*.db
+*.sqlite
+*.sqlite3
+
+# 本地上传文件（如需）
+uploads/
